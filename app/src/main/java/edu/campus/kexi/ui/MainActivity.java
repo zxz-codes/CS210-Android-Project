@@ -380,7 +380,8 @@ public final class MainActivity extends AppCompatActivity {
             label = CLOCK.format(localTime(result.currentCourseEndMillis)) + " 下课";
         } else {
             long remaining = Math.max(0, result.windowEndMillis - now);
-            label = ((remaining + 59_999) / 60_000) + " 分钟";
+            long seconds = remaining / 1_000;
+            label = seconds / 60 + " 分钟 " + seconds % 60 + " 秒";
             if (remaining < 5 * 60_000L) label += " · 时间紧张";
         }
         windowText.setText(label);
