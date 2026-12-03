@@ -36,17 +36,24 @@ Java 17 是源码兼容级别，JBR 25 是本机构建进程使用的运行环�
 
 ## 3. 在 Android Studio 中运行
 
-1. 解压源码包，使用 Android Studio 的 **Open** 打开 `KexiAndroid` 文件夹。
+先克隆仓库，或解压交付的源码 ZIP。
+
+```sh
+git clone https://github.com/zxz-codes/CS210-Android-Project.git KexiAndroid
+```
+
+1. 使用 Android Studio 的 **Open** 打开包含 `settings.gradle` 和 `gradlew` 的 `KexiAndroid` 文件夹。
 2. 在 SDK Manager 中准备 Android SDK API 37 和 Android SDK Build-Tools 36.0.0。
 3. 在 Gradle 设置中选用兼容的 JDK；本机使用 Android Studio 内置 JBR 25.0.2。让 IDE 使用项目的 Gradle Wrapper。
 4. 等待 Gradle Sync 完成。`local.properties` 中的 SDK 路径与电脑有关，在另一台电脑上应让 Android Studio 重新生成。
 5. 选择 API 26 以上的模拟器，或已授权 USB 调试的 Android 手机，运行 `app`。
 6. 首次使用可以直接录入自己的课表与任务，也可以进入“设置”开启演示模式。
 
-交付目录中的 `Kexi-debug.apk` 可直接传到 Android 设备安装。在文件管理器中打开后，按系统提示允许该安装来源。也可在工程根目录通过 ADB 安装同级交付目录中的 APK。
+交付目录里的候选 APK 可传到 Android 设备安装。在文件管理器中打开后，按系统提示允许该安装来源。也可从工程根目录构建并通过 ADB 安装：
 
 ```sh
-adb install -r ../Kexi-debug.apk
+./gradlew assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
 安装成功后，应用名称为“课隙”。这个 APK 使用课程调试签名。
@@ -58,6 +65,8 @@ adb install -r ../Kexi-debug.apk
 ```sh
 ./gradlew assembleDebug testDebugUnitTest lintDebug
 ```
+
+Windows 使用 `gradlew.bat`。命令行构建需要将 `JAVA_HOME` 指向兼容 JDK，并通过 `ANDROID_HOME` 或 Android Studio 生成的 `local.properties` 指定 SDK。
 
 依赖已经完整缓存时，可以使用离线方式检查：
 
@@ -83,7 +92,7 @@ adb install -r ../Kexi-debug.apk
 ## 5. 演示操作
 
 1. 打开“设置”，进入演示模式。首次载入或重置后，示例时间从 **2026 年 11 月 19 日（周四）10:05** 开始推进，下一节课在 **10:50** 开始。
-2. 在“今日”确认当前区域，查看 45 分钟课间窗口和推荐理由。
+2. 在“今日”确认当前区域，查看距离 10:50 的剩余分钟和秒，以及卡片上的推荐理由。
 3. 在“任务”新增一个 15 分钟、高优先级、任意地点的任务，再返回“今日”观察推荐变化。
 4. 选择一项推荐；若需要换区域，到达后再开始计时。
 5. 暂停、继续并点击完成，到“统计”查看记录。
@@ -111,4 +120,10 @@ adb install -r ../Kexi-debug.apk
 - 仅保存本机数据，不提供账号、云同步或教务系统导入。
 - 任务耗时由用户估计，推荐表示按当前输入能够安排，不保证现实中一定完成。
 
-详细需求、算法、测试矩阵与五分钟答辩提纲见交付目录的《课隙-设计与答辩说明.md》。实际构建与设备测试结果以交付的测试记录为准，不以本文件中的操作步骤替代验证结果。
+## 8. 依赖与参考资料
+
+- 页面组件使用 AndroidX AppCompat 和 RecyclerView。 [AppCompat](https://developer.android.com/jetpack/androidx/releases/appcompat) · [RecyclerView](https://developer.android.com/jetpack/androidx/releases/recyclerview)
+- 本地单元测试使用 JUnit 4，设备测试使用 AndroidX Test。 [JUnit 4](https://junit.org/junit4/) · [AndroidX Test](https://developer.android.com/jetpack/androidx/releases/test)
+- 需求分析参考学生课表管理和按时间安排任务的常见产品用法。 [MyStudyLife](https://mystudylife.com/tour/) · [Reclaim Tasks](https://reclaim.ai/features/tasks)
+
+构建、验签及设备测试的实际结果另见交付目录的验收记录。
