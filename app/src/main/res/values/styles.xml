@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.Kexi" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#17695B</item>
+        <item name="colorAccent">#17695B</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">#F5F6F1</item>
+        <item name="android:statusBarColor">#F5F6F1</item>
+        <item name="android:windowBackground">#F5F6F1</item>
+    </style>
+</resources>
